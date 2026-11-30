@@ -263,9 +263,14 @@ html:has(.px){scroll-padding-top:84px}
    initPixel removes data-snap as soon as the live canvas has drawn */
 /* header artwork: the Batcave video replaces the code-drawn garden. The garden canvas stays in
    the DOM (initPixel looks it up) but is hidden, so it has no size and initScene never builds it. */
-.px .hero-room .frame{height:clamp(260px,46vw,600px);background:#141A3C url(/header-batcave.jpg) 50% 42%/cover no-repeat}
+/* --nav-clear: a solid band in the page colour behind the floating nav, so the pill never covers the art */
+.px .hero-room{--nav-clear:76px}
+.px .hero-room .frame{height:calc(clamp(260px,46vw,600px) + var(--nav-clear));padding-top:var(--nav-clear);
+  background:var(--bg) url(/header-batcave.jpg) 50% 42%/cover no-repeat;background-origin:content-box;background-clip:content-box;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%)}
 .px .hero-room canvas{display:none}
-.px .hero-room .room{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 42%;cursor:var(--cursor-default,default)}
+.px .hero-room .room{position:absolute;left:0;right:0;bottom:0;top:var(--nav-clear);width:100%;height:calc(100% - var(--nav-clear));display:block;object-fit:cover;object-position:50% 42%;cursor:var(--cursor-default,default)}
+@media (max-width:640px){.px .hero-room{--nav-clear:68px}}
 @media (prefers-reduced-motion:reduce){.px .hero-room .room{display:none}}
 
 .px .hero .frame[data-snap],.px .meadow[data-snap]{background-image:var(--snap);background-size:cover;background-position:center;image-rendering:pixelated;image-rendering:crisp-edges}
