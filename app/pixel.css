@@ -265,12 +265,17 @@ html:has(.px){scroll-padding-top:84px}
    the DOM (initPixel looks it up) but is hidden, so it has no size and initScene never builds it. */
 /* --nav-clear: a solid band in the page colour behind the floating nav, so the pill never covers the art */
 .px .hero-room{--nav-clear:76px}
-.px .hero-room .frame{height:calc(clamp(260px,46vw,600px) + var(--nav-clear));padding-top:var(--nav-clear);
-  background:var(--bg) url(/header-batcave.jpg) 50% 42%/cover no-repeat;background-origin:content-box;background-clip:content-box;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%)}
+/* The source animation is only 640x360, so it is shown at most 880px wide (about 1.4x) and centred,
+   instead of stretched across the whole screen; its edges fade into the page colour. */
+.px .hero-room .frame{height:auto;padding-top:var(--nav-clear);background:var(--bg);-webkit-mask-image:none;mask-image:none}
 .px .hero-room canvas{display:none}
-.px .hero-room .room{position:absolute;left:0;right:0;bottom:0;top:var(--nav-clear);width:100%;height:calc(100% - var(--nav-clear));display:block;object-fit:cover;object-position:50% 42%;cursor:var(--cursor-default,default)}
+.px .hero-room .room{display:block;width:min(100%,880px);height:auto;aspect-ratio:16/9;margin:0 auto;object-fit:cover;cursor:var(--cursor-default,default);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
+  mask-composite:intersect}
+.px .hero-room .still{display:none}
 @media (max-width:640px){.px .hero-room{--nav-clear:68px}}
-@media (prefers-reduced-motion:reduce){.px .hero-room .room{display:none}}
+@media (prefers-reduced-motion:reduce){.px .hero-room video.room{display:none}.px .hero-room .still{display:block}}
 
 .px .hero .frame[data-snap],.px .meadow[data-snap]{background-image:var(--snap);background-size:cover;background-position:center;image-rendering:pixelated;image-rendering:crisp-edges}
