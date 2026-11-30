@@ -175,6 +175,7 @@ const MARKUP = `<nav class="nav" aria-label="Main">
   <a class="np1" ${ext('https://www.suryaprakash.me/SURYA-RESUME.pdf')}>Resume</a><a class="np2" href="#h-contact">Contact</a>
 </nav>
 <header class="hero hero-room" id="sky"><div class="frame">
+  <img class="room still" src="/header-batcave.jpg" width="1920" height="1080" alt="" aria-hidden="true">
   <video class="room" src="/header-batcave.mp4" poster="/header-batcave.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="auto" role="img" aria-label="Animated pixel-art Batcave workspace: a hooded developer typing at a glowing three-screen computer, under a neon bat sign, with a waterfall, string lights and shelves of figurines."></video>
   <canvas id="skyC" aria-hidden="true" hidden></canvas>
 </div>
