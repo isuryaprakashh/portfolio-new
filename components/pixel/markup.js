@@ -174,8 +174,11 @@ const MARKUP = `<nav class="nav" aria-label="Main">
   <!-- <a class="nl opt" href="#h-work">Work</a> --><a class="nl opt" href="#h-research">Research</a><a class="nl opt" href="#h-projects">Projects</a><a class="nl" href="/blogs">Blog</a>
   <a class="np1" ${ext('https://www.suryaprakash.me/SURYA-RESUME.pdf')}>Resume</a><a class="np2" href="#h-contact">Contact</a>
 </nav>
-<header class="hero" id="sky"><div class="frame"><canvas id="skyC" role="img" aria-label="Pixel-art garden with a stone pavilion, trees and drifting clouds. Tap to send the birds flying."></canvas></div></header>
-${snapshot('sky', '.px .hero .frame')}
+<header class="hero hero-room" id="sky"><div class="frame">
+  <video class="room" src="/header-batcave.mp4" poster="/header-batcave.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="auto" role="img" aria-label="Animated pixel-art Batcave workspace: a hooded developer typing at a glowing three-screen computer, under a neon bat sign, with a waterfall, string lights and shelves of figurines."></video>
+  <canvas id="skyC" aria-hidden="true" hidden></canvas>
+</div>
+</header>
 
 <main class="col">
 <div id="home">
