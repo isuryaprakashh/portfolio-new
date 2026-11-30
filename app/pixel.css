@@ -261,4 +261,11 @@ html:has(.px){scroll-padding-top:84px}
 
 /* last visit's canvas snapshot, painted before hydration by the inline scripts in markup.js;
    initPixel removes data-snap as soon as the live canvas has drawn */
+/* header artwork: the Batcave video replaces the code-drawn garden. The garden canvas stays in
+   the DOM (initPixel looks it up) but is hidden, so it has no size and initScene never builds it. */
+.px .hero-room .frame{height:clamp(260px,46vw,600px);background:#141A3C url(/header-batcave.jpg) 50% 42%/cover no-repeat}
+.px .hero-room canvas{display:none}
+.px .hero-room .room{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 42%;cursor:var(--cursor-default,default)}
+@media (prefers-reduced-motion:reduce){.px .hero-room .room{display:none}}
+
 .px .hero .frame[data-snap],.px .meadow[data-snap]{background-image:var(--snap);background-size:cover;background-position:center;image-rendering:pixelated;image-rendering:crisp-edges}
