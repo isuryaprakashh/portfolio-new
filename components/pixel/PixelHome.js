@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation'
 import MARKUP from './markup'
 import initPixel from './initPixel'
 
+// Keep in sync with the hero-room media query in app/pixel.css.
+const MOBILE_HEADER = '(max-width: 640px)'
+
 // MARKUP is an HTML string, so its links are plain <a> tags. Clicks on internal ones are routed
 // through the Next router: leaving home and coming back is then a client-side navigation that
 // keeps the JS, the built scenes and the fetched posts in memory, instead of a full reload.
@@ -43,6 +46,20 @@ export default function PixelHome() {
 
     const ac = new AbortController()
     const { signal } = ac
+
+    // Phones show the Batcave animation in the header; wider screens keep the garden canvas.
+    // The video and its still are only given their files once the screen is narrow.
+    const phone = window.matchMedia(MOBILE_HEADER)
+    const attachBatcave = () => {
+      if (!phone.matches) return
+      root.querySelectorAll('.hero-room [data-src]').forEach((el) => {
+        if (el.dataset.poster && !el.poster) el.poster = el.dataset.poster
+        if (!el.getAttribute('src')) el.src = el.dataset.src
+        if (el.tagName === 'VIDEO') el.play?.().catch(() => {})
+      })
+    }
+    attachBatcave()
+    phone.addEventListener('change', attachBatcave, { signal })
     const prefetched = new Set()
     const prefetch = (path) => {
       if (prefetched.has(path)) return
