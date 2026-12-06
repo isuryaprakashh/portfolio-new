@@ -1,6 +1,6 @@
-import PixelHome from '@/components/pixel/PixelHome'
-import './pixel.css'
+import Home from '@/components/home/Home'
+import './home.css'
 
-export default function Home() {
-  return <PixelHome />
+export default function Page() {
+  return <Home />
 }

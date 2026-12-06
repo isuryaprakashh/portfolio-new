@@ -1,9 +1,9 @@
 /* Sign-in page: same tokens, pill nav and footer as the writing pages (.pb in blog.css).
    Cursors come from the global system in globals.css. */
 .login {
-  --bg: #FAFAF9; --ink: #1F2328; --muted: #6B7078; --faint: #A3A7AD; --dots: #CDD0D4;
-  --chip: #F0F0EE; --tile: #FFFFFF; --link: #2F5A86; --red: #E5484D;
-  --sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #f4f3ee; --ink: #141514; --muted: #5e6160; --faint: #666968; --dots: #e4e3db;
+  --chip: #eeede6; --tile: #FFFFFF; --link: #36594a; --red: #E5484D;
+  --sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -16,13 +16,7 @@
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-@media (prefers-color-scheme: dark) {
-  .login { --bg: #000000; --ink: #ECEDEE; --muted: #9A9FA6; --faint: #6A6F76; --dots: #2A2C30; --chip: #141518; --tile: #0F1012; --link: #8DB6E0; }
-}
-body:has(.login) { background: #FAFAF9; }
-@media (prefers-color-scheme: dark) {
-  body:has(.login) { background: #000; }
-}
+body:has(.login) { background: #f4f3ee; }
 .login a { color: inherit; text-decoration: none; }
 .login :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
 

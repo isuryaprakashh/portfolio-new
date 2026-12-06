@@ -1359,14 +1359,6 @@ a.contact-reach-card:hover {
   --cursor-text: text;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cursor-default: url("/cursors/arrow.svg") 4 3, auto;
-    --cursor-pointer: url("/cursors/pointer.svg") 12 4, pointer;
-    --cursor-text: url("/cursors/text.svg") 16 16, text;
-  }
-}
-
 html {
   cursor: var(--cursor-default);
 }

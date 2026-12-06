@@ -15,11 +15,11 @@ export default function LoginLayout({ children }) {
         <Link className="brand" href="/" aria-label="Surya Prakash, home">
           <span className="bf">Surya Prakash</span><span className="bs">SP</span>
         </Link>
-        <Link className="nl opt" href="/#h-research">Research</Link>
-        <Link className="nl opt" href="/#h-projects">Projects</Link>
+        <Link className="nl opt" href="/#research">Research</Link>
+        <Link className="nl opt" href="/#projects">Projects</Link>
         <Link className="nl" href="/blogs">Blog</Link>
         <a className="np1" href="/SURYA-RESUME.pdf" target="_blank" rel="noopener">Resume</a>
-        <Link className="np2" href="/#h-contact">Contact</Link>
+        <Link className="np2" href="/#contact">Contact</Link>
       </nav>
 
       {children}

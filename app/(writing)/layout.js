@@ -2,7 +2,7 @@ import Link from 'next/link'
 import './blog.css'
 import BlogNav from '@/components/blog/BlogNav'
 
-// Writing pages share the pixel home's look: pill navbar, Geist type, light + AMOLED dark.
+// Writing pages share the meadow home's palette and type: pill navbar, Inter + Instrument Serif, light only.
 export default function WritingLayout({ children }) {
   return (
     <div className="pb">
