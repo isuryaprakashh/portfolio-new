@@ -1,12 +1,10 @@
 import Link from 'next/link'
 import './blog.css'
-import BlogNav from '@/components/blog/BlogNav'
 
-// Writing pages share the meadow home's palette and type: pill navbar, Inter + Instrument Serif, light only.
+// Writing pages share the meadow home's palette and type: Inter + Instrument Serif, light only. No navbar: each page has a back link.
 export default function WritingLayout({ children }) {
   return (
     <div className="pb">
-      <BlogNav />
       {children}
       <footer className="pb-foot">
         <div className="pb-wrap pb-footrow">
