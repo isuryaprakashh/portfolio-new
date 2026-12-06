@@ -22,12 +22,21 @@ export default async function BlogsPage() {
   const posts = await loadPosts()
   return (
     <main className="pb-main">
-      <div className="pb-wrap">
+      <div className="pb-wide">
         <Link className="pb-back" href="/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
           Surya Prakash
         </Link>
-        <h1 className="pb-h1">Writing</h1>
+        {/* Poster banner: same language as the home hero (giant word, clouds drifting over green) */}
+        <div className="pb-banner">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="c1" src="/img/cloud1.webp" alt="" decoding="async" />
+          <h1 className="word">Writing</h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="c2" src="/img/cloud3.webp" alt="" decoding="async" />
+        </div>
+      </div>
+      <div className="pb-wrap">
         <p className="pb-intro">Occasionally writing about systems, experiments, and things I&apos;m exploring.</p>
         <BlogIndex posts={posts} />
       </div>
