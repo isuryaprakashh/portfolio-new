@@ -10,8 +10,3 @@ export function readTime(text) {
 export function slugify(s) {
   return String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 }
-
-export function absoluteUrl(path) {
-  if (!path) return ''
-  return /^https?:\/\//i.test(path) ? path : `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`
-}
