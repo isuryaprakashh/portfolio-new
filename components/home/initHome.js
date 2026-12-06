@@ -58,7 +58,7 @@ export default function initHome(root) {
       el.querySelectorAll('.layer').forEach(l => l.style.transform = `translate(${ox}px,${oy}px) scale(${sc})`);
     }
   }
-  fit(); new ResizeObserver(fit).observe(document.body);
+  fit(); { const ro = new ResizeObserver(fit); posters.forEach((el) => ro.observe(el)); }
 
   /* torn paper edge for the footer */
   {
